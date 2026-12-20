@@ -1,1 +1,44 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelReplay</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="app.js"></script></head><body><main><header><div><h1>PixelReplay</h1><p>16 × 16 pixel art studio</p></div><span class="muted">Script Wars 2026</span></header><div class="layout"><section><h2>Tools</h2><label>Palette</label><div id="palette" class="controls"></div><label for="color">Custom color</label><input id="color" type="color" value="#2059c8"><div class="controls"><button id="brush" aria-pressed="true">Brush</button><button id="eraser" aria-pressed="false">Eraser</button><button id="bucket" aria-pressed="false">Fill</button></div><h2 style="margin-top:22px">History</h2><div class="controls"><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear">Clear board</button><button id="demo">Load sample art</button></div><h2 style="margin-top:22px">Time-lapse</h2><label for="speed">Replay speed</label><div class="controls replay-controls"><select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select><button class="primary" id="replay">Replay</button><button id="export">Export PNG</button><button id="gridlines" aria-pressed="true">Grid lines</button></div><progress id="timeline" aria-label="Replay progress" max="1" value="0"></progress><output id="status" aria-live="polite"></output><p class="muted">Ctrl+Z / Ctrl+Y · Arrow keys and Enter also paint cells.</p></section><section><h2>Artwork</h2><div class="artwork-frame"><div id="grid" aria-label="Pixel art board"></div></div><p id="count" class="muted"></p></section></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PixelReplay</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <header class="app-header">
+    <div><h1>PixelReplay</h1><p>Pixel art editor · 16 × 16</p></div>
+    <button id="export" class="primary">Export PNG</button>
+  </header>
+  <div class="editor">
+    <section class="toolbox" aria-label="Drawing tools">
+      <h2>Tools</h2>
+      <div class="tool-buttons"><button id="brush" aria-pressed="true">Brush</button><button id="eraser" aria-pressed="false">Eraser</button><button id="bucket" aria-pressed="false">Fill</button></div>
+      <h2>Palette</h2>
+      <div id="palette"></div>
+      <div class="custom-color"><label for="color">Custom color</label><input id="color" type="color" value="#2059c8"></div>
+    </section>
+    <section class="artwork" aria-label="Artwork">
+      <div class="canvas-header"><h2>Artwork</h2><button id="gridlines" aria-pressed="true">Grid lines</button></div>
+      <div class="artwork-frame"><div id="grid" aria-label="Pixel art board"></div></div>
+      <div class="canvas-footer"><p id="count"></p><span>16 × 16 px</span></div>
+      <output id="status" aria-live="polite"></output>
+    </section>
+    <section class="actions">
+      <h2>History</h2>
+      <div class="action-pair"><button id="undo">Undo</button><button id="redo">Redo</button></div>
+      <div class="action-pair"><button id="clear">Clear board</button><button id="demo">Load sample art</button></div>
+      <p class="hint">Ctrl/⌘ + Z / Y · Arrow keys + Enter to paint.</p>
+      <h2>Time-lapse</h2>
+      <div class="replay-controls"><label for="speed">Speed</label><select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select><button class="primary" id="replay">Replay</button></div>
+      <progress id="timeline" aria-label="Replay progress" max="1" value="0"></progress>
+    </section>
+  </div>
+</main>
+</body>
+</html>
