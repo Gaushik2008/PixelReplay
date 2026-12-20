@@ -20,7 +20,7 @@ with sync_playwright() as p:
    with page.expect_download() as d:
     page.locator('#export').click()
    assert d.value.suggested_filename=='pixelreplay.png';assert Path(d.value.path()).read_bytes().startswith(bytes.fromhex('89504e470d0a1a0a'))
-   page.locator('#bucket').click();cell.nth(200).click();assert '2 committed' in page.locator('#count').inner_text();page.on('dialog',lambda d:d.accept());page.locator('#demo').click();assert 'Sample loaded' in page.locator('#status').inner_text()
+   page.locator('#bucket').click();page.locator('#palette button').nth(0).click();assert page.locator('#bucket').get_attribute('aria-pressed')=='true';cell.nth(200).click();assert '2 committed' in page.locator('#count').inner_text();page.on('dialog',lambda d:d.accept());page.locator('#demo').click();assert 'Sample loaded' in page.locator('#status').inner_text()
   assert not errors,errors
   page.wait_for_timeout(200);page.screenshot(path='screenshot.jpg',type='jpeg',quality=88,full_page=True)
   page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(200);assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),name+' horizontal overflow'
