@@ -84,3 +84,9 @@ output { display: block; overflow-wrap: anywhere; }
   #palette button { min-height: 36px; }
 }
 @media(max-width: 480px) { #palette { grid-template-columns: repeat(5,minmax(0,1fr)); } }
+
+/* Progress tracks use consistent contrast and thickness across engines. */
+progress { appearance: none; -webkit-appearance: none; display: block; height: 8px; border: 0; background: #dce3ed; border-radius: 3px; overflow: hidden; }
+progress::-webkit-progress-bar { background: #dce3ed; border-radius: 3px; }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 3px; }
+progress::-moz-progress-bar { background: var(--accent); border-radius: 3px; }
