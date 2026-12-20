@@ -4,7 +4,13 @@ DOM pixel-art editor with stroke-level undo and time-lapse.
 
 [Official challenge brief](https://geekhaven-scriptwars-2026.vercel.app/tasks/pixel-replay)
 
-## Working application\n\n![PixelReplay real Chromium screenshot](screenshot.jpg)\n\n[Passing browser and engine verification run](https://github.com/Gaushik2008/PixelReplay/actions/runs/50609258484).\n\n## Run locally
+## Working application
+
+![PixelReplay real Chromium screenshot](screenshot.jpg)
+
+[Passing browser and engine verification run](https://github.com/Gaushik2008/PixelReplay/actions/runs/50609467812).
+
+## Run locally
 Open an HTTP server in the repository:
 ```sh
 python3 -m http.server 8000
@@ -22,6 +28,18 @@ Visit http://localhost:8000. All application code is vanilla HTML, CSS and JavaS
 
 ### Limitations
 The board is 16×16 only; localStorage quotas limit very long histories. Export uses an off-screen canvas solely for PNG encoding, not editing.
+
+## Challenge acceptance evidence
+
+| Area | Implementation |
+|---|---|
+| DOM editing | 16×16 grid, delegated pointer events and drag interpolation |
+| History | Stroke-level undo/redo with redo invalidation |
+| Playback | 1×/2×/4× and edit lock |
+| Persistence | Action history and artwork retained locally |
+| Optional stories | Flood fill and PNG export |
+
+The passing verification run covers engine regressions, simulated DOM interactions, actual Chromium smoke tests and 390px layout overflow checks. See the limitations below for remaining edge cases.
 
 ## Tests
 ```sh
