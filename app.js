@@ -13,10 +13,11 @@ function paint(i){if(!stroke)return;for(const j of Engine.line(last,i))Engine.ed
 function finish(){if(stroke){commit(stroke);stroke=null}pointer=null;last=null}
 function index(e){const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest('#grid button');return cell?Number(cell.dataset.i):null}
 for(let i=0;i<256;i++){const b=document.createElement('button');b.type='button';b.dataset.i=i;b.tabIndex=i===0?0:-1;b.setAttribute('aria-label','Row '+(Math.floor(i/16)+1)+', column '+(i%16+1));grid.append(b);cells.push(b)}
-grid.addEventListener('pointerdown',e=>{if(replaying||pointer!==null||e.button!==0)return;const i=index(e);if(i===null)return;e.preventDefault();pointer=e.pointerId;grid.setPointerCapture(pointer);start(i)});
+function focusCell(i){for(const b of cells)b.tabIndex=-1;cells[i].tabIndex=0;cells[i].focus({preventScroll:true})}
+grid.addEventListener('pointerdown',e=>{if(replaying||pointer!==null||e.button!==0)return;const i=index(e);if(i===null)return;e.preventDefault();focusCell(i);pointer=e.pointerId;grid.setPointerCapture(pointer);start(i)});
 grid.addEventListener('pointermove',e=>{if(pointer!==e.pointerId)return;const i=index(e);if(i!==null)paint(i)});
 for(const t of ['pointerup','pointercancel','lostpointercapture'])grid.addEventListener(t,e=>{if(e.pointerId===pointer)finish()});
-grid.addEventListener('keydown',e=>{if(replaying||!e.target.matches('button'))return;const i=Number(e.target.dataset.i),d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-16,ArrowDown:16}[e.key];if(d){e.preventDefault();cells[i].tabIndex=-1;const n=Math.max(0,Math.min(255,i+d));cells[n].tabIndex=0;cells[n].focus()}else if(e.key===' '||e.key==='Enter'){e.preventDefault();start(i);finish()}});
+grid.addEventListener('keydown',e=>{if(replaying||pointer!==null||!e.target.matches('button'))return;const i=Number(e.target.dataset.i),d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-16,ArrowDown:16}[e.key];if(d){e.preventDefault();const n=d===-1&&i%16===0||d===1&&i%16===15||i+d<0||i+d>255?i:i+d;focusCell(n)}else if(e.key===' '||e.key==='Enter'){e.preventDefault();start(i);finish()}});
 function back(){if(replaying||pointer!==null||!undo.length)return;const a=undo.pop();Engine.apply(board,a,true);redo.push(a);save();sync()}
 function forward(){if(replaying||pointer!==null||!redo.length)return;const a=redo.pop();Engine.apply(board,a);undo.push(a);save();sync()}
 $('undo').onclick=back;$('redo').onclick=forward;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();if(e.key.toLowerCase()==='y'||e.shiftKey)forward();else back()}});

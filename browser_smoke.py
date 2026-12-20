@@ -14,6 +14,12 @@ with sync_playwright() as p:
    page.locator('#undo').click();assert '0 committed' in page.locator('#count').inner_text();page.locator('#redo').click();assert '1 committed' in page.locator('#count').inner_text()
    page.locator('#undo').click();cell.nth(18).click();assert page.locator('#redo').is_disabled()
    page.locator('#replay').click();assert page.locator('#clear').is_disabled();page.wait_for_timeout(800);assert page.locator('#replay').inner_text()=='Replay';page.reload();assert '1 committed' in page.locator('#count').inner_text()
+   cell.nth(15).focus();cell.nth(15).press('ArrowRight');assert cell.nth(15).evaluate('(e)=>document.activeElement===e')
+   cell.nth(15).press('ArrowDown');assert cell.nth(31).evaluate('(e)=>document.activeElement===e')
+   page.locator('#clear').click();assert '2 committed' in page.locator('#count').inner_text();page.locator('#undo').click();assert '1 committed' in page.locator('#count').inner_text()
+   with page.expect_download() as d:
+    page.locator('#export').click()
+   assert d.value.suggested_filename=='pixelreplay.png';assert Path(d.value.path()).read_bytes().startswith(bytes.fromhex('89504e470d0a1a0a'))
    page.locator('#bucket').click();cell.nth(200).click();assert '2 committed' in page.locator('#count').inner_text();page.on('dialog',lambda d:d.accept());page.locator('#demo').click();assert 'Sample loaded' in page.locator('#status').inner_text()
   assert not errors,errors
   page.wait_for_timeout(200);page.screenshot(path='screenshot.jpg',type='jpeg',quality=88,full_page=True)
