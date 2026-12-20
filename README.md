@@ -4,7 +4,7 @@ DOM pixel-art editor with stroke-level undo and time-lapse.
 
 [Official challenge brief](https://geekhaven-scriptwars-2026.vercel.app/tasks/pixel-replay)
 
-## Run locally
+## Working application\n\n![PixelReplay real Chromium screenshot](screenshot.jpg)\n\n[Passing browser and engine verification run](https://github.com/Gaushik2008/PixelReplay/actions/runs/50609258484).\n\n## Run locally
 Open an HTTP server in the repository:
 ```sh
 python3 -m http.server 8000
@@ -29,7 +29,7 @@ node --check engine.js
 node --check app.js
 node test.js
 ```
-Expanded engine tests and simulated DOM integration smoke checks passed in the development environment. A real Chromium executable was unavailable locally; physical pointer workflows, visual layout, browser console, and deployed behavior are not certified. DOM smoke checks use a simulated DOM, not a browser.
+Expanded engine tests, simulated DOM integration and real Chromium smoke checks passed on GitHub Actions. Browser smoke exercised the primary workflow, checked JavaScript console/page errors, and checked horizontal overflow at 390px. This is targeted verification, not proof of every possible browser/device combination.
 
 ## Judge demo (60 seconds)
 Load sample art → Replay. Switch speeds, stop midway, undo/redo a stroke, paint a new stroke to invalidate the redo branch, and export PNG. Select Grid lines to inspect the artwork without cell dividers.
@@ -40,9 +40,9 @@ Load sample art → Replay. Switch speeds, stop midway, undo/redo a stroke, pain
 Run the optional DOM integration smoke test with Node.js and jsdom installed in the testing environment: `node dom_smoke.cjs`. This dependency is used only for tests, never by the application.
 
 ## Deployment
-Import this repository into Vercel. Select **Other**, leave build command empty and serve the repository root. No environment variables. Alternatively deploy as any static HTTPS site. Open the deployed URL and manually verify the user stories; add a real screenshot or short recording and the deployed URL to this README.
+Import this repository into Vercel. Select **Other**, leave build command empty and serve the repository root. No environment variables. Alternatively deploy as any static HTTPS site. Open the deployed URL and manually verify the user stories; add the deployed URL to this README.
 
 ## Submission status
-Source implementation and local tests completed. Live deployment URL and actual screenshots are pending; no claim of final judging readiness. Verify organizer AI-assistance/disclosure rules before submitting. Implementation was AI-assisted.
+Source implementation, local tests, Chromium CI and screenshot evidence completed. Live deployment URL is still pending; no claim of final judging readiness. Verify organizer AI-assistance/disclosure rules before submitting. Implementation was AI-assisted.
 
-Optional browser smoke script: install Playwright for Python and Chromium in your test environment (not application dependencies), start the local server, and run `python browser_smoke.py`. It captures a screenshot after interaction checks. This script is supplied but has not run successfully here because Chromium is missing.
+Optional browser smoke script: install Playwright for Python and Chromium in your test environment (not application dependencies), start the local server, and run `python browser_smoke.py`. It captures a screenshot after interaction checks. The script passed in GitHub Actions; local execution requires a supported Chromium installation.
