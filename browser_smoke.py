@@ -13,7 +13,7 @@ with sync_playwright() as p:
    cell=page.locator('#grid button');cell.nth(0).scroll_into_view_if_needed();a=cell.nth(0).bounding_box();z=cell.nth(5).bounding_box();page.mouse.move(a['x']+5,a['y']+5);page.mouse.down();page.mouse.move(z['x']+5,z['y']+5,steps=8);page.mouse.up();assert '1 committed' in page.locator('#count').inner_text()
    page.locator('#undo').click();assert '0 committed' in page.locator('#count').inner_text();page.locator('#redo').click();assert '1 committed' in page.locator('#count').inner_text()
    page.locator('#undo').click();cell.nth(18).click();assert page.locator('#redo').is_disabled()
-   page.locator('#replay').click();assert page.locator('#clear').is_disabled();page.wait_for_timeout(800);assert page.locator('#replay').inner_text()=='Replay';page.reload();assert '1 committed' in page.locator('#count').inner_text()
+   page.locator('#replay').click();assert page.locator('#clear').is_disabled();page.wait_for_timeout(800);assert page.locator('#replay').inner_text()=='Replay';assert page.locator('#timeline').evaluate('(e)=>e.value===e.max');page.reload();assert '1 committed' in page.locator('#count').inner_text()
    cell.nth(15).focus();cell.nth(15).press('ArrowRight');assert cell.nth(15).evaluate('(e)=>document.activeElement===e')
    cell.nth(15).press('ArrowDown');assert cell.nth(31).evaluate('(e)=>document.activeElement===e')
    page.locator('#clear').click();assert '2 committed' in page.locator('#count').inner_text();page.locator('#undo').click();assert '1 committed' in page.locator('#count').inner_text()
@@ -24,6 +24,9 @@ with sync_playwright() as p:
   assert not errors,errors
   page.wait_for_timeout(200);page.screenshot(path='screenshot.jpg',type='jpeg',quality=88,full_page=True)
   page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(200);assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),name+' horizontal overflow'
+  for width,height in [(320,700),(768,1024),(1024,768),(1440,900)]:
+   page.set_viewport_size({'width':width,'height':height});page.wait_for_timeout(80);assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),name+' overflow at '+str(width)
+   rect=page.locator('#grid').bounding_box();assert abs(rect['width']-rect['height'])<2
   assert not errors,errors
   print(name,'browser smoke PASS',flush=True);c.close()
  b.close()
