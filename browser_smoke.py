@@ -19,7 +19,7 @@ with sync_playwright() as p:
    page.locator('#clear').click();assert '2 committed' in page.locator('#count').inner_text();page.locator('#undo').click();assert '1 committed' in page.locator('#count').inner_text()
    with page.expect_download() as d:
     page.locator('#export').click()
-   assert d.value.suggested_filename=='pixelreplay.png';assert Path(d.value.path()).read_bytes().startswith(bytes.fromhex('89504e470d0a1a0a'))
+   assert d.value.suggested_filename=='pixelreplay.png';png=Path(d.value.path()).read_bytes();assert png.startswith(bytes.fromhex('89504e470d0a1a0a'));assert int.from_bytes(png[16:20],'big')==256 and int.from_bytes(png[20:24],'big')==256
    page.locator('#bucket').click();page.locator('#palette button').nth(0).click();assert page.locator('#bucket').get_attribute('aria-pressed')=='true';cell.nth(200).click();assert '2 committed' in page.locator('#count').inner_text();page.on('dialog',lambda d:d.accept());page.locator('#demo').click();assert 'Sample loaded' in page.locator('#status').inner_text()
   assert not errors,errors
   page.wait_for_timeout(200);page.screenshot(path='screenshot.jpg',type='jpeg',quality=88,full_page=True)
@@ -27,6 +27,8 @@ with sync_playwright() as p:
   for width,height in [(320,700),(768,1024),(1024,768),(1440,900)]:
    page.set_viewport_size({'width':width,'height':height});page.wait_for_timeout(80);assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),name+' overflow at '+str(width)
    rect=page.locator('#grid').bounding_box();assert abs(rect['width']-rect['height'])<2
+  page.evaluate("localStorage.setItem('pixel.v1', JSON.stringify({undo:[[{i:0,before:'#000000',after:'#ffffff'}]],redo:[]}))")
+  page.reload();assert 'could not be restored' in page.locator('#status').inner_text();assert '0 committed' in page.locator('#count').inner_text()
   assert not errors,errors
   print(name,'browser smoke PASS',flush=True);c.close()
  b.close()
