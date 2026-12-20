@@ -29,7 +29,15 @@ node --check engine.js
 node --check app.js
 node test.js
 ```
-Engine tests and DOM integration smoke checks passed in the development environment. A real Chromium executable was unavailable; physical pointer workflows, visual layout, browser console, and deployed behavior are not certified. DOM smoke checks use a simulated DOM, not a browser.
+Expanded engine tests and simulated DOM integration smoke checks passed in the development environment. A real Chromium executable was unavailable locally; physical pointer workflows, visual layout, browser console, and deployed behavior are not certified. DOM smoke checks use a simulated DOM, not a browser.
+
+## Judge demo (60 seconds)
+Load sample art → Replay. Switch speeds, stop midway, undo/redo a stroke, paint a new stroke to invalidate the redo branch, and export PNG. Select Grid lines to inspect the artwork without cell dividers.
+
+## Verified regression coverage
+65,536 endpoint pairs, reversible sample artwork, simulated DOM history branching, playback locking and grid toggle.
+
+Run the optional DOM integration smoke test with Node.js and jsdom installed in the testing environment: `node dom_smoke.cjs`. This dependency is used only for tests, never by the application.
 
 ## Deployment
 Import this repository into Vercel. Select **Other**, leave build command empty and serve the repository root. No environment variables. Alternatively deploy as any static HTTPS site. Open the deployed URL and manually verify the user stories; add a real screenshot or short recording and the deployed URL to this README.

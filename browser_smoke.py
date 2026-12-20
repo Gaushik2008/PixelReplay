@@ -10,11 +10,11 @@ with sync_playwright() as p:
   page.goto(base);print(name, 'loaded',flush=True)
   if True:
    assert page.locator('#grid button').count()==256
-   cell=page.locator('#grid button');a=cell.nth(0).bounding_box();z=cell.nth(5).bounding_box();page.mouse.move(a['x']+5,a['y']+5);page.mouse.down();page.mouse.move(z['x']+5,z['y']+5,steps=8);page.mouse.up();assert '1 committed' in page.locator('#count').inner_text()
+   cell=page.locator('#grid button');cell.nth(0).scroll_into_view_if_needed();a=cell.nth(0).bounding_box();z=cell.nth(5).bounding_box();page.mouse.move(a['x']+5,a['y']+5);page.mouse.down();page.mouse.move(z['x']+5,z['y']+5,steps=8);page.mouse.up();assert '1 committed' in page.locator('#count').inner_text()
    page.locator('#undo').click();assert '0 committed' in page.locator('#count').inner_text();page.locator('#redo').click();assert '1 committed' in page.locator('#count').inner_text()
    page.locator('#undo').click();cell.nth(18).click();assert page.locator('#redo').is_disabled()
    page.locator('#replay').click();assert page.locator('#clear').is_disabled();page.wait_for_timeout(800);assert page.locator('#replay').inner_text()=='Replay';page.reload();assert '1 committed' in page.locator('#count').inner_text()
-   page.locator('#bucket').click();cell.nth(200).click();assert '2 committed' in page.locator('#count').inner_text()
+   page.locator('#bucket').click();cell.nth(200).click();assert '2 committed' in page.locator('#count').inner_text();page.on('dialog',lambda d:d.accept());page.locator('#demo').click();assert 'Sample loaded' in page.locator('#status').inner_text()
   assert not errors,errors
   page.screenshot(path='screenshot.jpg',type='jpeg',quality=65)
   page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(200);assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),name+' horizontal overflow'
